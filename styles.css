@@ -1,0 +1,205 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap');
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: #050f05; /* Deep dark tech green */
+            overflow: hidden;
+            color: #e0e0e0;
+        }
+
+        /* --- LOADING SCREEN (UNCHANGED) --- */
+        #loadingScreen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #000; display: flex; justify-content: center; align-items: center; flex-direction: column; z-index: 9999; color: white;
+        }
+        .loading-bar {
+            width: 300px; height: 15px; border: 2px solid #0ff; border-radius: 10px; overflow: hidden; margin-top: 20px;
+        }
+        .loading-progress {
+            height: 100%; width: 0%; background: linear-gradient(90deg, #0ff, #08f, #0ff); animation: loadAnim 3s forwards;
+        }
+        @keyframes loadAnim { from { width: 0%; } to { width: 100%; } }
+
+        /* --- LOGIN PAGE (UNCHANGED LOGIC + BEATING LINES) --- */
+        #loginPage {
+            display: none; 
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url("background.png") center/cover no-repeat;
+            display: flex; justify-content: center; align-items: center; position: relative; overflow: hidden;
+        }
+        .circuit-container { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+        .energy-line { position: absolute; background: linear-gradient(90deg, transparent, #0ff, #007bff); height: 3px; width: 150px; border-radius: 10px; box-shadow: 0 0 10px #0ff, 0 0 20px #007bff; opacity: 0; }
+        
+        /* Line placements */
+        .el-1 { top: 20%; left: -250px; animation: moveRight 4s infinite linear 0.5s; }
+        .el-2 { top: 50%; right: -250px; animation: moveLeft 5s infinite linear 1.2s; }
+        .el-3 { top: 80%; left: -250px; animation: moveRight 7s infinite linear 2.5s; }
+        .el-4 { top: 10%; right: -250px; animation: moveLeft 6s infinite linear 3s; }
+        .el-5 { left: 15%; top: -250px; width: 3px; height: 200px; background: linear-gradient(180deg, transparent, #0ff, #007bff); animation: moveDown 8s infinite linear 1s; }
+        .el-6 { top: 35%; left: -250px; animation: moveRight 3.5s infinite linear; }
+        .el-7 { bottom: 10%; right: -250px; animation: moveLeft 5.5s infinite linear 2s; }
+
+        @keyframes moveRight { 0% { left: -250px; opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
+        @keyframes moveLeft { 0% { right: -250px; opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } 100% { right: 100%; opacity: 0; } }
+        @keyframes moveDown { 0% { top: -250px; opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+
+        .login-box {
+            width: 320px; background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(15px); padding: 40px; border-radius: 20px; text-align: center;
+            box-shadow: 0 0 50px rgba(0, 255, 255, 0.3); border: 1px solid rgba(0, 255, 255, 0.3); z-index: 10;
+        }
+        .login-box input { width: 90%; padding: 12px; margin: 10px 0; border-radius: 8px; border: 1px solid rgba(0,255,255,0.4); background: rgba(0,0,0,0.5); color: white; outline: none; }
+        .login-box button { width: 95%; padding: 12px; background: linear-gradient(45deg, #0b5ed7, #00d4ff); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; margin-top: 15px; }
+
+        /* --- FUTURISTIC MAIN WEBSITE --- */
+        #mainWebsite {
+            display: none;
+            height: 100vh;
+            flex-direction: column;
+            background: radial-gradient(circle at center, #0a2a0a 0%, #020502 100%);
+            position: relative;
+        }
+
+        /* Digital Grid Overlay */
+        #mainWebsite::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: linear-gradient(rgba(18, 114, 18, 0.1) 1px, transparent 1px), 
+                              linear-gradient(90deg, rgba(18, 114, 18, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+        }
+
+        header { 
+            background: rgba(0, 0, 0, 0.8);
+            border-bottom: 2px solid #5bb450;
+            color: #5bb450; 
+            text-align: center; 
+            padding: 15px; 
+            z-index: 100;
+            font-family: 'Orbitron', sans-serif;
+            text-shadow: 0 0 10px rgba(91, 180, 80, 0.5);
+        }
+        header h1 { margin: 0; font-size: 1.4rem; letter-spacing: 3px; }
+        header p { margin: 5px 0 0; font-size: 0.8rem; color: #888; text-transform: uppercase; }
+
+        nav { 
+            background: rgba(0, 20, 0, 0.9);
+            padding: 15px 0; 
+            text-align: center; 
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            border-bottom: 1px solid rgba(91, 180, 80, 0.2);
+        }
+        nav a { 
+            color: #888; 
+            text-decoration: none; 
+            font-weight: bold; 
+            font-size: 0.8rem;
+            cursor: pointer; 
+            padding: 8px 20px;
+            border: 1px solid transparent;
+            transition: all 0.3s;
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+        }
+        nav a:hover { color: #5bb450; border: 1px solid #5bb450; box-shadow: 0 0 10px rgba(91, 180, 80, 0.3); }
+        nav a.active-link { color: #fff; background: rgba(91, 180, 80, 0.2); border: 1px solid #5bb450; }
+
+        /* The Content Area */
+        .content-wrapper {
+            position: relative;
+            flex-grow: 1;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        section {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(1.1) translateY(20px);
+            transition: all 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        section.active {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1) translateY(0);
+            z-index: 5;
+        }
+
+        section.exit {
+            opacity: 0;
+            transform: scale(0.9) translateY(-20px);
+            z-index: 1;
+        }
+
+        /* HOLOGRAPHIC CARDS */
+        .holo-card {
+            background: rgba(0, 40, 0, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 60px;
+            border: 1px solid rgba(91, 180, 80, 0.3);
+            border-radius: 5px; /* Sharp tech edges */
+            max-width: 800px;
+            width: 85%;
+            position: relative;
+            text-align: left;
+            box-shadow: inset 0 0 30px rgba(91, 180, 80, 0.1);
+        }
+
+        /* Decorative HUD Corners */
+        .holo-card::before, .holo-card::after {
+            content: ""; position: absolute; width: 30px; height: 30px; border-color: #5bb450; border-style: solid;
+        }
+        .holo-card::before { top: -2px; left: -2px; border-width: 4px 0 0 4px; }
+        .holo-card::after { bottom: -2px; right: -2px; border-width: 0 4px 4px 0; }
+
+        .holo-card h2 { 
+            color: #5bb450; 
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem; 
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+        }
+
+        .holo-card p { 
+            color: #b0ccb0; 
+            line-height: 2; 
+            font-size: 1.1rem; 
+            letter-spacing: 1px;
+        }
+
+        .data-stream {
+            position: absolute;
+            bottom: 15px;
+            right: 20px;
+            font-family: monospace;
+            font-size: 10px;
+            color: rgba(91, 180, 80, 0.4);
+            text-transform: uppercase;
+        }
+
+        footer { 
+            background: #000; 
+            color: #444; 
+            padding: 10px; 
+            text-align: center; 
+            font-size: 0.7rem; 
+            border-top: 1px solid rgba(91, 180, 80, 0.2);
+            font-family: 'Orbitron', sans-serif;
+        }
+        footer strong { color: #5bb450; }

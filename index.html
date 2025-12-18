@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tangub City Global College – System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div id="loadingScreen">
+        <h2>LOADING SYSTEM...</h2>
+        <div class="loading-bar"><div class="loading-progress"></div></div>
+    </div>
+
+    <div id="loginPage" style="display:none;">
+        <div class="circuit-container">
+            <div class="energy-line el-1"></div>
+            <div class="energy-line el-2"></div>
+            <div class="energy-line el-3"></div>
+            <div class="energy-line el-4"></div>
+            <div class="energy-line el-5"></div>
+            <div class="energy-line el-6"></div>
+            <div class="energy-line el-7"></div>
+        </div>
+
+        <div class="login-box">
+            <img src="tcgc_logo.jpg" alt="Logo" style="width:100px; border-radius:50%; border: 2px solid #0ff;">
+            <h2 style="font-family: 'Orbitron', sans-serif; color: #0ff;">USER AUTH</h2>
+            <input type="text" id="username" placeholder="ID NUMBER">
+            <input type="password" id="password" placeholder="ACCESS KEY">
+            <button onclick="login()">INITIALIZE ACCESS</button>
+            <p id="errorMsg" style="color:#ff4444; font-size: 12px; margin-top: 10px;"></p>
+        </div>
+    </div>
+
+    <div id="mainWebsite">
+        <header>
+            <h1>TCGC // FAITH_TECH_OS</h1>
+            <p>“Una ang Ginoo” — Digital Stewardship Protocol</p>
+        </header>
+
+        <nav id="navbar">
+            <a onclick="showSection('reflection')" class="active-link">Reflect</a>
+            <a onclick="showSection('service')">Community</a>
+            <a onclick="showSection('portfolio')">Archive</a>
+            <a onclick="showSection('ethics')">Ethics</a>
+            <a onclick="showSection('faithtech')">Faith_Core</a>
+        </nav>
+
+        <div class="content-wrapper">
+            <section id="reflection" class="active">
+                <div class="holo-card">
+                    <h2>Personal Reflection</h2>
+                    <p>Faith is the ultimate firewall. <b>“Una ang Ginoo”</b> ensures that our digital lives remain anchored in Christ. Every line of code and every social interaction is a chance to manifest Divine light in a virtual world.</p>
+                    <div class="data-stream">Status: Synchronized // Faith.v1</div>
+                </div>
+            </section>
+
+            <section id="service">
+                <div class="holo-card">
+                    <h2>Community Service</h2>
+                    <p>System Initiative: <b>“Tech for Nature”</b>. We bridge the gap between silicon and soil. Our class uses technology as a tool for environmental restoration, honoring the Creator through modern preservation techniques.</p>
+                    <div class="data-stream">Status: Active // Eco_Shield</div>
+                </div>
+            </section>
+
+            <section id="portfolio">
+                <div class="holo-card">
+                    <h2>Digital Portfolio</h2>
+                    <p>The Archive. A collection of creative data modules including graphic design and cinematic narratives. These projects serve as a digital testimony of God-given talent and creative growth.</p>
+                    <div class="data-stream">Status: Online // Assets_Loaded</div>
+                </div>
+            </section>
+
+            <section id="ethics">
+                <div class="holo-card">
+                    <h2>Digital Ethics</h2>
+                    <p>Protocol: Truth. We operate with high-level integrity. No misinformation, no harmful packets, only respectful discourse. We are the digital missionaries of the new era.</p>
+                    <div class="data-stream">Status: Secure // Ethics_Locked</div>
+                </div>
+            </section>
+
+            <section id="faithtech">
+                <div class="holo-card">
+                    <h2>Faith & Technology</h2>
+                    <p>Core Logic: Technology is the vessel; Faith is the passenger. We utilize global networks to spread hope, ensuring that innovation always serves the higher purpose of human and spiritual connection.</p>
+                    <div class="data-stream">Status: Radiating // Core_Stable</div>
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            <p>TERMINAL v2.0 | DEVELOPED BY: <strong>ADRIAN KOBE A. DANTES</strong> | TCGC GLOBAL</p>
+        </footer>
+    </div>
+
+    <script>
+        // Transition Load to Login
+        setTimeout(() => {
+            document.getElementById("loadingScreen").style.display = "none";
+            document.getElementById("loginPage").style.display = "flex";
+        }, 3100);
+
+        // Login (Credentials: 252896 / dantess2004)
+        function login() {
+            let user = document.getElementById("username").value;
+            let pass = document.getElementById("password").value;
+            if (user === "252896" && pass === "dantess2004") {
+                document.getElementById("loginPage").style.display = "none";
+                document.getElementById("mainWebsite").style.display = "flex";
+            } else {
+                document.getElementById("errorMsg").innerHTML = "ERR: UNAUTHORIZED_ACCESS";
+            }
+        }
+
+        // Section Switcher
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('#navbar a');
+            const target = document.getElementById(sectionId);
+
+            if (target.classList.contains('active')) return;
+
+            navLinks.forEach(link => {
+                link.classList.remove('active-link');
+                if(link.getAttribute('onclick').includes(sectionId)) {
+                    link.classList.add('active-link');
+                }
+            });
+
+            sections.forEach(s => {
+                if (s.classList.contains('active')) {
+                    s.classList.remove('active');
+                    s.classList.add('exit');
+                } else {
+                    s.classList.remove('exit');
+                }
+            });
+
+            target.classList.add('active'); 
+        }
+    </script>
+</body>
+</html>
